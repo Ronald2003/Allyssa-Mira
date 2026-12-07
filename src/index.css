@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-lavender: #EFE5FF;
+    --bg-lavender-deep: #E4D2FF;
+    --surface: #FFFFFF;
+    --royal-amethyst: #5B21B6;
+    --royal-amethyst-deep: #3B1178;
+    --deep-orchid: #7E22CE;
+    --orchid-vivid: #9333EA;
+    --orchid-glam: #A21CAF;
+    --barbie-rose: #DB2777;
+    --ink-plum: #230C42;
+    --ink-body: #3F2A5E;
+    --ink-muted: #6B4E96;
+    --rule: rgba(91, 33, 182, 0.16);
+    --rule-strong: rgba(126, 34, 206, 0.34);
+    --shadow-amethyst: 0 20px 46px -18px rgba(91, 33, 182, 0.28);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-lavender);
+    color: var(--ink-plum);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: var(--bg-lavender);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 88% 16%, rgba(192, 132, 252, 0.24) 0%, transparent 42%),
+      radial-gradient(circle at 50% 88%, rgba(219, 39, 119, 0.10) 0%, transparent 48%);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--royal-amethyst);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature editorial italic display accent */
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, Cambria, serif;
+}
+
+.font-sans-exec {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.font-barbie-script {
+  font-family: 'Dancing Script', cursive;
+}
+
+.tabular-nums-meta {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle fixed SVG paper-grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .editorial-sheet {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    box-shadow: 0 16px 38px -18px rgba(91, 33, 182, 0.2);
+  }
+
+  .glam-frame {
+    background: linear-gradient(135deg, #E4D0FF 0%, #F3E8FF 50%, #F5D0FE 100%);
+    padding: 0.3125rem;
+    border-radius: 0.875rem;
+    box-shadow: 0 22px 48px -18px rgba(91, 33, 182, 0.28);
+  }
+}
+
+.editorial-sheet-hover {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-sheet-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--rule-strong);
+  box-shadow: var(--shadow-amethyst);
+}
+
+.editorial-dropcap::first-letter {
+  float: left;
+  margin-right: 0.75rem;
+  margin-top: 0.1rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 0.85;
+  color: var(--deep-orchid);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab-enter {
+  animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqBounce 0.8s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-vinyl {
+  animation: spinSlow 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-tab-enter,
+  .eq-bar,
+  .spin-vinyl {
+    animation: none !important;
+  }
+  .editorial-sheet-hover {
+    transition: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #E4D2FF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9333EA;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5B21B6;
+}
