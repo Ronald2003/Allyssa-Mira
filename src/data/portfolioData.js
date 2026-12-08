@@ -480,17 +480,17 @@ export const AUTHOR_DATA = {
     {
       src: '/images/author/02.webp',
       alt: 'Allyssa V. Mira fun run along the bridge',
-      caption: 'Fun Run · Camarines Norte',
+      caption: 'Fun Run for a Cause – Camarines Norte',
     },
     {
       src: '/images/author/03.webp',
       alt: 'Allyssa V. Mira personal moment 2',
-      caption: 'Campus Days',
+      caption: 'Simple Joy',
     },
     {
       src: '/images/author/04.webp',
       alt: 'Allyssa V. Mira personal moment 3',
-      caption: 'Quiet Moments',
+      caption: 'Wizarding World · Acquaintance Party',
     },
     {
       src: '/images/author/05.webp',
@@ -505,12 +505,12 @@ export const AUTHOR_DATA = {
     {
       src: '/images/author/07.webp',
       alt: 'Allyssa V. Mira personal moment 6',
-      caption: 'Golden Hour',
+      caption: 'LakaRun for Christ',
     },
     {
       src: '/images/author/08.webp',
       alt: 'Allyssa V. Mira personal moment 7',
-      caption: 'Simple Joys',
+      caption: 'Where the Wind Feels Lighter',
     },
     {
       src: '/images/author/09.webp',
@@ -525,7 +525,7 @@ export const AUTHOR_DATA = {
   ],
   endOfPictureTitle: 'At the End of Picture',
   endOfPictureText:
-    'When I’m taking a break from projects, you can usually find me catching up on PBB: Collab 3.0, or unwinding with a playlist of OPM songs whenever I’m lost in my own thoughts. My ideal comfort combo is a plate of chicken wings paired with an ice-cold soda—though I’m always craving anything spicy, sour, or salty. Whenever I need to recharge, my favorite place to be is up in the mountains taking in a wide, scenic view, surrounded by my favorite shades of amethyst and Barbie pink.',
+    'When I’m taking a break from projects, you can usually find me catching up on PBB: Collab 3.0 or unwinding with a playlist of OPM songs whenever I’m lost in my own thoughts. My ideal comfort combo is a plate of chicken wings paired with an ice-cold soda—though I’m always craving something spicy, sour, or salty. Whenever I need to recharge, my favorite place to be is up in the mountains taking in a wide, scenic view. Outside of that, I’m all about the colors amethyst and Barbie pink.',
   favorites: [
     'PBB: Collab 3.0',
     'OPM Playlist',

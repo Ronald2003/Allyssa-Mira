@@ -33,15 +33,15 @@ export default function AboutAuthorTab({ onOpenImage }) {
             <img
               src={AUTHOR_DATA.photos[4].src}
               alt={AUTHOR_DATA.photos[4].alt}
-              className="aspect-[4/4.4] w-full object-cover object-top"
+              className="aspect-[4/3.8] w-full object-cover object-[50%_68%]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/85 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/85 to-transparent"
             />
           </button>
 
-          <div className="relative z-10 -mt-10 px-6 pb-4 text-center">
+          <div className="relative z-10 -mt-6 px-6 pb-4 text-center">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#7E22CE]">
               {PROFILE.program} · {PROFILE.section}
             </p>
@@ -110,7 +110,7 @@ export default function AboutAuthorTab({ onOpenImage }) {
                 href={PROFILE.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#5B21B6] to-[#7E22CE] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:brightness-110"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#5B21B6] to-[#7E22CE] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white ring-1 ring-inset ring-white/25 transition hover:brightness-110"
               >
                 <span>Connect on Facebook</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -216,7 +216,7 @@ export default function AboutAuthorTab({ onOpenImage }) {
             </span>
           </div>
 
-          <div className="p-7 sm:p-9">
+          <div className="p-6 pb-8 sm:p-9">
             <p className="max-w-[65ch] text-base leading-[1.86] text-[#3F2A5E] sm:text-[17px]">
               {AUTHOR_DATA.endOfPictureText}
             </p>
@@ -225,7 +225,7 @@ export default function AboutAuthorTab({ onOpenImage }) {
               {AUTHOR_DATA.favorites.map((fav) => (
                 <span
                   key={fav}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#DB2777]/25 bg-[#FDF2F8] px-3.5 py-1.5 text-xs font-semibold text-[#BE185D]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#DB2777]/25 bg-[#FDF2F8] px-3 py-1.5 text-xs font-semibold text-[#BE185D]"
                 >
                   <Heart className="h-3 w-3 fill-[#DB2777] text-[#DB2777]" />
                   <span>{fav}</span>

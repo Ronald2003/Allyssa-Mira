@@ -69,15 +69,15 @@ export default function HomeTab({
             <img
               src={PROFILE.heroImage}
               alt={`${PROFILE.name} wearing Royal Amethyst dress and black blazer`}
-              className="aspect-[4/4.4] w-full object-cover object-top"
+              className="aspect-[4/3.8] w-full object-cover object-[50%_75%]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#EFE5FF] via-[#EFE5FF]/85 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#EFE5FF] via-[#EFE5FF]/85 to-transparent"
             />
           </button>
 
-          <div className="relative z-10 -mt-14 px-4 pb-10 text-center sm:px-6">
+          <div className="relative z-10 -mt-8 px-4 pb-10 text-center sm:px-6">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#7E22CE]">
               BTLED – Home Economics 3A · PCK 2
             </p>
@@ -114,7 +114,7 @@ export default function HomeTab({
               <button
                 type="button"
                 onClick={() => onNavigate('activities')}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#5B21B6] to-[#7E22CE] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-purple-900/25 transition active:scale-[0.98] cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#5B21B6] to-[#7E22CE] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-purple-900/25 ring-1 ring-inset ring-white/25 transition active:scale-[0.98] cursor-pointer"
               >
                 <span>Explore Activities</span>
                 <ArrowRight className="h-4 w-4" />
@@ -202,7 +202,7 @@ export default function HomeTab({
                 <button
                   type="button"
                   onClick={() => onNavigate('activities')}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#5B21B6] to-[#7E22CE] px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-purple-900/25 transition hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.98] cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#5B21B6] to-[#7E22CE] px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-purple-900/25 ring-1 ring-inset ring-white/25 transition hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.98] cursor-pointer"
                 >
                   <span>Explore Activities</span>
                   <ArrowRight className="h-4 w-4" />
