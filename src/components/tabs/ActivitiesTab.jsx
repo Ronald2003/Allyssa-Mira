@@ -11,7 +11,7 @@ export default function ActivitiesTab({ onNavigate }) {
       : ACTIVITIES.filter((act) => act.category === selectedCategory);
 
   return (
-    <div className="animate-tab-enter mx-auto max-w-[1180px] px-4 py-10 sm:px-6 sm:py-14">
+    <div className="animate-tab-enter mx-auto max-w-[1180px] overflow-x-clip px-4 py-10 sm:px-6 sm:py-14">
       {/* Editorial Section Header */}
       <div className="border-b border-[#7E22CE]/20 pb-6">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#7E22CE]">

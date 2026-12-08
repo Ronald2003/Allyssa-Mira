@@ -9,11 +9,8 @@ export default function Footer({ onNavigate }) {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           {/* Identity (No Monogram Box) */}
           <div className="max-w-md">
-            <span className="text-xl font-extrabold text-white">
-              {PROFILE.firstName}{' '}
-              <span className="font-display text-2xl italic font-bold text-[#F0ABFC]">
-                {PROFILE.lastName}
-              </span>
+            <span className="text-xl font-extrabold tracking-tight text-white">
+              {PROFILE.name}
             </span>
             <p className="mt-3 text-sm text-purple-200/90">
               {PROFILE.program} — {PROFILE.section} · {PROFILE.campus}

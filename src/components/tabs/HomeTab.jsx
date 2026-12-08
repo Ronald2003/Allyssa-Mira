@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowRight, Music2, Pause } from 'lucide-react';
 import {
   ACTIVITIES,
@@ -6,12 +7,19 @@ import {
   TOC_ITEMS,
 } from '../../data/portfolioData';
 
+const QUALITIES = [
+  { id: 'patience', label: 'Patience' },
+  { id: 'creativity', label: 'Creativity' },
+  { id: 'dedication', label: 'Dedication' },
+];
+
 export default function HomeTab({
   onNavigate,
   isPlaying,
   onTogglePlay,
   onOpenImage,
 }) {
+  const [activeQuality, setActiveQuality] = useState('dedication');
   const featured = FEATURED_ACTIVITY_IDS.map((id) =>
     ACTIVITIES.find((a) => a.id === id)
   ).filter(Boolean);
@@ -239,18 +247,106 @@ export default function HomeTab({
         </div>
       </section>
 
-      {/* 2. Royal Glam Welcome Statement + Full-Width Table of Contents */}
+      {/* 2. Interactive Two-Panel Welcome Statement + Full-Width Table of Contents */}
       <section className="mx-auto max-w-[1180px] px-4 py-12 sm:px-6 sm:py-14">
-        <div className="editorial-sheet mb-12 overflow-hidden rounded-xl">
-          <div className="bg-gradient-to-r from-[#5B21B6] via-[#7E22CE] to-[#9333EA] px-6 py-4 text-white sm:px-8">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-purple-100">
-              Welcome Statement · Educator in the Making
+        <div className="mb-12 grid overflow-hidden rounded-xl border border-[#7E22CE]/30 shadow-[0_24px_54px_-18px_rgba(30,11,59,0.45)] lg:grid-cols-12">
+          {/* Left Panel: Deep Royal Amethyst Narrative */}
+          <div className="bg-[#1E0B3B] p-7 text-white sm:p-10 lg:col-span-8">
+            <span
+              aria-hidden="true"
+              className="block font-display text-6xl font-bold leading-[0.55] text-purple-300/25 select-none"
+            >
+              “
+            </span>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Welcome statement
+            </h2>
+            <p className="mt-1.5 text-sm font-medium text-purple-300/90 sm:text-base">
+              Educator in the making
+            </p>
+
+            <p className="mt-6 max-w-[65ch] text-base leading-[1.85] text-purple-100/95">
+              {(() => {
+                const text = PROFILE.homeBio[1];
+                const marker = 'patience, creativity, and dedication';
+                const parts = text.split(marker);
+                if (parts.length !== 2) return text;
+                const badgeCls = (id) =>
+                  `inline-block rounded transition-colors duration-200 cursor-pointer ${
+                    activeQuality === id
+                      ? 'bg-[#B48A1E]/45 px-1.5 py-0.5 font-semibold text-[#FEF08A]'
+                      : 'hover:text-white'
+                  }`;
+                return (
+                  <>
+                    {parts[0]}
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setActiveQuality('patience')}
+                      onKeyDown={(e) =>
+                        (e.key === 'Enter' || e.key === ' ') && setActiveQuality('patience')
+                      }
+                      className={badgeCls('patience')}
+                    >
+                      patience
+                    </span>
+                    ,{' '}
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setActiveQuality('creativity')}
+                      onKeyDown={(e) =>
+                        (e.key === 'Enter' || e.key === ' ') && setActiveQuality('creativity')
+                      }
+                      className={badgeCls('creativity')}
+                    >
+                      creativity
+                    </span>
+                    , and{' '}
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setActiveQuality('dedication')}
+                      onKeyDown={(e) =>
+                        (e.key === 'Enter' || e.key === ' ') && setActiveQuality('dedication')
+                      }
+                      className={badgeCls('dedication')}
+                    >
+                      dedication
+                    </span>
+                    {parts[1]}
+                  </>
+                );
+              })()}
             </p>
           </div>
-          <div className="p-6 sm:p-8">
-            <p className="max-w-[75ch] text-base leading-[1.82] text-[#3F2A5E]">
-              {PROFILE.homeBio[1]}
+
+          {/* Right Panel: Soft Lavender -> Deep Orchid Qualities Selector */}
+          <div className="flex flex-col justify-center bg-gradient-to-b from-[#CFA9FF] via-[#A970F7] to-[#8743E6] p-7 sm:p-9 lg:col-span-4">
+            <p className="text-sm font-semibold text-white/95">
+              Qualities I’m building
             </p>
+            <div className="mt-4 flex flex-col gap-3" role="group" aria-label="Qualities I am building">
+              {QUALITIES.map((q) => {
+                const active = activeQuality === q.id;
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    onClick={() => setActiveQuality(q.id)}
+                    aria-pressed={active}
+                    className={`w-full rounded-lg px-4 py-3 text-left text-sm font-bold transition cursor-pointer ${
+                      active
+                        ? 'bg-white text-[#1E0B3B] shadow-md'
+                        : 'border border-white/45 bg-white/12 text-white hover:bg-white/22'
+                    }`}
+                  >
+                    {q.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 

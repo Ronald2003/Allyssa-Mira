@@ -12,10 +12,7 @@ export default function Navbar({ activeSection, onNavigate, isPlaying, onToggleP
           className="group flex shrink-0 items-center gap-2.5 text-left transition active:scale-[0.98] cursor-pointer"
         >
           <span className="text-lg font-extrabold tracking-tight text-[#111111] sm:text-xl">
-            {PROFILE.firstName}{' '}
-            <span className="font-display text-[1.35rem] italic font-bold text-[#111111]">
-              {PROFILE.lastName}
-            </span>
+            {PROFILE.name}
           </span>
           <span className="hidden border-l border-[#7E22CE]/25 pl-2.5 text-[11px] font-medium text-[#6B4E96] lg:inline">
             e-portfolio

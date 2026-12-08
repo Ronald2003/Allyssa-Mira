@@ -46,23 +46,19 @@ export default function ActivityDetailView({
       )}
 
       {/* Main Carousel Frame */}
-      <div className="relative overflow-hidden rounded-lg border border-[#7E22CE]/18 bg-[#EFE5FF]">
+      <div className="relative overflow-hidden rounded-lg border border-[#7E22CE]/18 bg-white">
         <button
           type="button"
           onClick={() => onOpenImage(act.images, slideIdx)}
           className="group block w-full cursor-zoom-in focus:outline-none"
         >
-          <div
-            className={`w-full overflow-hidden ${
-              compact ? 'aspect-[16/10]' : 'aspect-[4/3] max-h-[460px]'
-            }`}
-          >
+          <div className="flex w-full items-center justify-center overflow-hidden bg-white">
             <img
               src={act.images[slideIdx].src}
               alt={act.images[slideIdx].alt}
-              className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${
-                isDocThumb ? 'object-contain bg-white p-2' : 'object-cover'
-              }`}
+              className={`h-auto w-full object-contain transition-transform duration-500 group-hover:scale-[1.02] ${
+                compact ? 'max-h-[360px]' : 'max-h-[460px]'
+              } ${isDocThumb ? 'p-2' : ''}`}
             />
           </div>
         </button>
@@ -116,8 +112,8 @@ export default function ActivityDetailView({
       )}
 
       {/* Click-to-zoom hint */}
-      <div className="mt-2.5 flex items-center justify-between text-xs font-medium text-[#6B4E96]">
-        <span className="truncate">{act.images[slideIdx].alt}</span>
+      <div className="mt-2.5 flex items-center justify-between gap-3 text-xs font-medium text-[#6B4E96]">
+        <span className="min-w-0 flex-1 truncate">{act.images[slideIdx].alt}</span>
         <button
           type="button"
           onClick={() => onOpenImage(act.images, slideIdx)}
@@ -131,7 +127,7 @@ export default function ActivityDetailView({
   );
 
   return (
-    <div className="animate-tab-enter mx-auto max-w-[1180px] px-4 py-10 sm:px-6 sm:py-14">
+    <div className="animate-tab-enter mx-auto max-w-[1180px] overflow-x-clip px-4 py-10 sm:px-6 sm:py-14">
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
@@ -170,7 +166,7 @@ export default function ActivityDetailView({
       {/* 2-Column Case-Study Spread (Balanced 6/6 for Before-After, 7/5 with sticky aside for others) */}
       <div className="mt-9 grid gap-8 lg:grid-cols-12 lg:items-start">
         {/* Left Media Stage */}
-        <div className={isBeforeAfter ? 'lg:col-span-6' : 'lg:col-span-7'}>
+        <div className={`min-w-0 ${isBeforeAfter ? 'lg:col-span-6' : 'lg:col-span-7'}`}>
           {hasInlineMedia && hasPhotos && !isBeforeAfter && (
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <button
@@ -285,7 +281,7 @@ export default function ActivityDetailView({
 
         {/* Right Context, Process Documentation (if Before/After), & Dossier Column */}
         <aside
-          className={`space-y-6 ${
+          className={`min-w-0 space-y-6 ${
             isBeforeAfter ? 'lg:col-span-6' : 'lg:col-span-5 lg:sticky lg:top-24'
           }`}
         >
@@ -443,10 +439,10 @@ export default function ActivityDetailView({
         <button
           type="button"
           onClick={() => onNavigate(`activity/${prevAct.number}`)}
-          className="editorial-sheet editorial-sheet-hover flex items-center gap-4 rounded-lg p-4 text-left cursor-pointer"
+          className="editorial-sheet editorial-sheet-hover flex min-w-0 items-center gap-4 rounded-lg p-4 text-left cursor-pointer"
         >
           <ArrowLeft className="h-5 w-5 shrink-0 text-[#5B21B6]" />
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#6B4E96]">
               Previous · {prevAct.number}
             </p>
@@ -459,9 +455,9 @@ export default function ActivityDetailView({
         <button
           type="button"
           onClick={() => onNavigate(`activity/${nextAct.number}`)}
-          className="editorial-sheet editorial-sheet-hover flex items-center justify-end gap-4 rounded-lg p-4 text-right cursor-pointer"
+          className="editorial-sheet editorial-sheet-hover flex min-w-0 items-center justify-end gap-4 rounded-lg p-4 text-right cursor-pointer"
         >
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#6B4E96]">
               Next · {nextAct.number}
             </p>
