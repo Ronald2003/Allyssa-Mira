@@ -234,8 +234,8 @@ export const ACTIVITIES = [
     ],
     embed: {
       title: 'Poultry Breeds and Classification — Google Slides',
-      previewUrl: 'https://docs.google.com/presentation/d/1Yt11DJ_XA6IP2D2Yj9QcuI3vGVeehmVc/embed?start=false&loop=false&delayms=3000',
-      externalUrl: 'https://docs.google.com/presentation/d/1Yt11DJ_XA6IP2D2Yj9QcuI3vGVeehmVc/edit?slide=id.p1#slide=id.p1',
+      previewUrl: 'https://docs.google.com/presentation/d/1P5rZDZITpNz9KQQhRFzTgwmc7bDPfBaF/embed?start=false&loop=false&delayms=3000',
+      externalUrl: 'https://docs.google.com/presentation/d/1P5rZDZITpNz9KQQhRFzTgwmc7bDPfBaF/edit?slide=id.p1#slide=id.p1',
       label: 'Preview Slides',
     },
     downloadFile: {
@@ -261,8 +261,8 @@ export const ACTIVITIES = [
     ],
     embed: {
       title: 'AI Generated Learning Application Demo',
-      previewUrl: 'https://drive.google.com/file/d/1UiDCp4FCx5lctKOGpgRwXewEfVLPpndg/preview',
-      externalUrl: 'https://drive.google.com/file/d/1UiDCp4FCx5lctKOGpgRwXewEfVLPpndg/view?usp=sharing',
+      previewUrl: 'https://drive.google.com/file/d/1KpKaFsEJnPidmNyj8U_9NT_s6skyl_zp/preview',
+      externalUrl: 'https://drive.google.com/file/d/1KpKaFsEJnPidmNyj8U_9NT_s6skyl_zp/view?usp=sharing',
       label: 'Watch App Demo',
     },
   },
